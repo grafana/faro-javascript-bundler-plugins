@@ -47,7 +47,7 @@
     "commander": "^15.0.0",
     "dotenv": "^18.0.0",
     "glob": "^14.0.0",
-    "tar": "^7.5.21"
+    "tar": "^8.0.2"
   },
   "devDependencies": {
     "@grafana/tsconfig": "2.2.0",
