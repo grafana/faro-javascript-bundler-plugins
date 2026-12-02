@@ -536,7 +536,7 @@ __metadata:
     commander: "npm:^15.0.0"
     dotenv: "npm:^18.0.0"
     glob: "npm:^14.0.0"
-    tar: "npm:^7.5.21"
+    tar: "npm:^8.0.2"
     tsdown: "npm:0.23.1"
     typescript: "npm:6.0.3"
     vite: "npm:8.3.4"
