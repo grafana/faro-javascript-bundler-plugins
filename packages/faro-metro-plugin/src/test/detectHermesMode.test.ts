@@ -1,5 +1,13 @@
 import { describe, expect, test, beforeEach, afterEach } from 'vitest';
-import { createFaroMetroCustomSerializer, detectHermesMode } from '../index';
+import {
+  createFaroMetroCustomSerializer,
+  detectHermesMode,
+  type MetroSerializerGraph,
+} from '../index';
+
+function emptyGraph(): MetroSerializerGraph {
+  return { dependencies: new Map(), transformOptions: { platform: 'android' } };
+}
 
 const baseBundleOptions = () => {
   const ids = new Map<string, number>();
@@ -104,7 +112,7 @@ describe('serializer behaviour by Hermes mode', () => {
     const out = await serializer(
       '/app/index.js',
       [],
-      { dependencies: new Map() },
+      emptyGraph(),
       baseBundleOptions()
     );
 
@@ -119,7 +127,7 @@ describe('serializer behaviour by Hermes mode', () => {
     const out = await serializer(
       '/app/index.js',
       [],
-      { dependencies: new Map() },
+      emptyGraph(),
       { ...baseBundleOptions(), dev: true }
     );
 
@@ -135,7 +143,7 @@ describe('serializer behaviour by Hermes mode', () => {
     const out = await serializer(
       '/app/index.js',
       [],
-      { dependencies: new Map() },
+      emptyGraph(),
       baseBundleOptions()
     );
     expect(out.code).toContain('"unit-test-id"');
@@ -150,7 +158,7 @@ describe('serializer behaviour by Hermes mode', () => {
     const out = await serializer(
       '/app/index.js',
       [],
-      { dependencies: new Map() },
+      emptyGraph(),
       baseBundleOptions()
     );
     expect(out.code).toContain('"unit-test-id"');
@@ -167,7 +175,7 @@ describe('serializer behaviour by Hermes mode', () => {
     const out = await serializer(
       '/app/index.js',
       [],
-      { dependencies: new Map() },
+      emptyGraph(),
       baseBundleOptions()
     );
     expect(out.code).toMatch(/dev-[a-f0-9]+/);

@@ -5,7 +5,12 @@ import defaultWithFaroConfig, {
   shiftGeneratedLineNumbers,
   normalizeBundleIdLength,
   resolveBundleId,
+  type MetroSerializerGraph,
 } from '../index';
+
+function emptyGraph(): MetroSerializerGraph {
+  return { dependencies: new Map(), transformOptions: { platform: 'android' } };
+}
 
 describe('@grafana/faro-metro-plugin', () => {
   test('withFaroConfig attaches customSerializer', () => {
@@ -158,7 +163,7 @@ describe('@grafana/faro-metro-plugin', () => {
         apiKey: 'k',
         skipUpload: true,
       });
-      const graph = { dependencies: new Map() };
+      const graph = emptyGraph();
       const out = await serializer('/app/index.js', [], graph, baseOptions());
       expect(out.code).toContain('__faroBundleId_rn-app');
       expect(out.code).toContain('"com.test.app@1@1.0"');
@@ -175,7 +180,7 @@ describe('@grafana/faro-metro-plugin', () => {
         apiKey: 'k',
         skipUpload: true,
       });
-      const graph = { dependencies: new Map() };
+      const graph = emptyGraph();
       const opts = { ...baseOptions(), dev: true };
       const out = await serializer('/app/index.js', [], graph, opts);
       expect(out.code).toMatch(/dev-[a-f0-9]+/);
