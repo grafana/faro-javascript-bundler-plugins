@@ -80,15 +80,24 @@ export function detectHermesMode(
   return 'precompiled';
 }
 
+/**
+ * The parts of Metro's serializer graph the plugin and Metro's default serializer read.
+ * Metro 0.88+ reads `transformOptions.platform` in `baseJSBundle`.
+ */
+export type MetroSerializerGraph = {
+  dependencies: Map<string, { path: string }>;
+  transformOptions: { platform?: string | null };
+};
+
 export type MetroCustomSerializer = (
   entryPoint: string,
   prepend: readonly unknown[],
-  graph: { dependencies: Map<string, { path: string }> },
+  graph: MetroSerializerGraph,
   bundleOptions: Record<string, unknown>
 ) => Promise<string | { code: string; map: string }>;
 
 export function getSortedModules(
-  graph: { dependencies: Map<string, { path: string }> },
+  graph: MetroSerializerGraph,
   createModuleId: (modulePath: string) => number
 ): { path: string }[] {
   const modules = [...graph.dependencies.values()];
@@ -113,7 +122,7 @@ export function computeSkipUpload(pluginOptions: FaroMetroPluginOptions): boolea
 
 async function computeModuleSourceMap(
   prepend: readonly unknown[],
-  graph: { dependencies: Map<string, { path: string }> },
+  graph: MetroSerializerGraph,
   bundleOptions: Record<string, unknown>
 ): Promise<string> {
   const { sourceMapStringNonBlocking } = loadMetroDeps();
@@ -132,7 +141,7 @@ async function computeModuleSourceMap(
 async function runDefaultMetroSerialize(
   entryPoint: string,
   prepend: readonly unknown[],
-  graph: { dependencies: Map<string, { path: string }> },
+  graph: MetroSerializerGraph,
   bundleOptions: Record<string, unknown>
 ): Promise<{ code: string; map: string }> {
   const { baseJSBundle, bundleToString } = loadMetroDeps();
@@ -145,7 +154,7 @@ async function runDefaultMetroSerialize(
 async function toCodeAndMap(
   raw: string | { code: string; map: string },
   prepend: readonly unknown[],
-  graph: { dependencies: Map<string, { path: string }> },
+  graph: MetroSerializerGraph,
   bundleOptions: Record<string, unknown>
 ): Promise<{ code: string; map: string }> {
   if (typeof raw === 'string') {
@@ -161,7 +170,7 @@ export function createFaroMetroCustomSerializer(
 ): (
   entryPoint: string,
   prepend: readonly unknown[],
-  graph: { dependencies: Map<string, { path: string }> },
+  graph: MetroSerializerGraph,
   bundleOptions: Record<string, unknown>
 ) => Promise<{ code: string; map: string }> {
   return async (entryPoint, prepend, graph, bundleOptions) => {

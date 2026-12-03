@@ -2,9 +2,10 @@ import {
   createFaroMetroCustomSerializer,
   type FaroMetroPluginOptions,
   type MetroCustomSerializer,
+  type MetroSerializerGraph,
 } from './serialize';
 
-export type { FaroMetroPluginOptions, MetroCustomSerializer };
+export type { FaroMetroPluginOptions, MetroCustomSerializer, MetroSerializerGraph };
 
 /**
  * Wraps a Metro config to inject the Faro bundle id preamble and adjust source maps for Hermes/JSC.
