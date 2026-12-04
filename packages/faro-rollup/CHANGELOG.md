@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.13.3](https://github.com/grafana/faro-javascript-bundler-plugins/compare/faro-rollup-plugin-v0.13.2...faro-rollup-plugin-v0.13.3) (2026-12-04)
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @grafana/faro-bundlers-shared bumped from ^0.13.2 to ^0.13.3
+
 ## [0.13.2](https://github.com/grafana/faro-javascript-bundler-plugins/compare/faro-rollup-plugin-v0.13.1...faro-rollup-plugin-v0.13.2) (2026-10-15)
 
 

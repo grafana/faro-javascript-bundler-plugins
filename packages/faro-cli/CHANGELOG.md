@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.14.1](https://github.com/grafana/faro-javascript-bundler-plugins/compare/faro-cli-v0.14.0...faro-cli-v0.14.1) (2026-12-04)
+
+
+### Bug Fixes
+
+* **security/high/packages/faro-cli:** update dependency tar to v8 [security] ([#712](https://github.com/grafana/faro-javascript-bundler-plugins/issues/712)) ([05584d3](https://github.com/grafana/faro-javascript-bundler-plugins/commit/05584d33c90b4f31e17e4ab51779ce89224c5cf5))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @grafana/faro-bundlers-shared bumped from ^0.13.2 to ^0.13.3
+
 ## [0.14.0](https://github.com/grafana/faro-javascript-bundler-plugins/compare/faro-cli-v0.13.4...faro-cli-v0.14.0) (2026-11-30)
 
 
