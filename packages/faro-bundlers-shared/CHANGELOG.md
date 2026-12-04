@@ -6,6 +6,13 @@
 
 * `shouldProcessFile` / `JS_SOURCEMAP_PATTERN`: accept React Native Android/iOS bundle maps (`*.bundle.map`, `*.jsbundle.map`) so Metro uploads are not silently skipped when `sourceMapFile` uses names like `index.android.bundle`.
 
+## [0.13.3](https://github.com/grafana/faro-javascript-bundler-plugins/compare/faro-bundlers-shared-v0.13.2...faro-bundlers-shared-v0.13.3) (2026-12-04)
+
+
+### Bug Fixes
+
+* **security/high/packages/faro-bundlers-shared:** update dependency tar to v8 [security] ([#711](https://github.com/grafana/faro-javascript-bundler-plugins/issues/711)) ([9da7c7e](https://github.com/grafana/faro-javascript-bundler-plugins/commit/9da7c7e945b4d59ee8109d79f9b8eeb0590b9287))
+
 ## [0.13.2](https://github.com/grafana/faro-javascript-bundler-plugins/compare/faro-bundlers-shared-v0.13.1...faro-bundlers-shared-v0.13.2) (2026-10-15)
 
 
