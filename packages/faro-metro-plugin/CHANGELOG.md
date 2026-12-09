@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.5.6](https://github.com/grafana/faro-javascript-bundler-plugins/compare/faro-metro-plugin-v0.5.5...faro-metro-plugin-v0.5.6) (2026-12-09)
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @grafana/faro-bundlers-shared bumped from ^0.13.2 to ^0.13.3
+    * @grafana/faro-cli bumped from ^0.14.0 to ^0.14.1
+
 ## [0.5.5](https://github.com/grafana/faro-javascript-bundler-plugins/compare/faro-metro-plugin-v0.5.4...faro-metro-plugin-v0.5.5) (2026-11-30)
 
 
