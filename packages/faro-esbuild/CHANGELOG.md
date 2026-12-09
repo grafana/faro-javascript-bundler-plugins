@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.8.3](https://github.com/grafana/faro-javascript-bundler-plugins/compare/faro-esbuild-plugin-v0.8.2...faro-esbuild-plugin-v0.8.3) (2026-12-09)
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @grafana/faro-bundlers-shared bumped from ^0.13.2 to ^0.13.3
+
 ## [0.8.2](https://github.com/grafana/faro-javascript-bundler-plugins/compare/faro-esbuild-plugin-v0.8.1...faro-esbuild-plugin-v0.8.2) (2026-10-15)
 
 

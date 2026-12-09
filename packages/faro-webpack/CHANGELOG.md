@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.14.3](https://github.com/grafana/faro-javascript-bundler-plugins/compare/faro-webpack-plugin-v0.14.2...faro-webpack-plugin-v0.14.3) (2026-12-09)
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @grafana/faro-bundlers-shared bumped from ^0.13.2 to ^0.13.3
+
 ## [0.14.2](https://github.com/grafana/faro-javascript-bundler-plugins/compare/faro-webpack-plugin-v0.14.1...faro-webpack-plugin-v0.14.2) (2026-10-15)
 
 
