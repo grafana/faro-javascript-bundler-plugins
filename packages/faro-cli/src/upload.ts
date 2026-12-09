@@ -36,9 +36,13 @@ export const post = async (
   proxyUser?: string
 ): Promise<PostResult> => {
   const { env } = process;
+  const isHttps = new URL(url).protocol === 'https:';
+  const envProxy = isHttps ? env.https_proxy ?? env.HTTPS_PROXY : env.http_proxy ?? env.HTTP_PROXY;
+  // Like curl, only the proxy for the URL's scheme applies. '' (not undefined) stops undici reading the env again.
+  const selected = withScheme(proxy ?? envProxy) ?? '';
   const dispatcher = new EnvHttpProxyAgent({
-    httpProxy: withScheme(proxy ?? env.http_proxy ?? env.HTTP_PROXY),
-    httpsProxy: withScheme(proxy ?? env.https_proxy ?? env.HTTPS_PROXY),
+    httpProxy: selected,
+    httpsProxy: selected,
     token: proxyUser ? `Basic ${Buffer.from(proxyUser).toString('base64')}` : undefined,
   });
 

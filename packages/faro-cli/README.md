@@ -17,6 +17,7 @@ yarn add --dev @grafana/faro-cli
 ## Requirements
 
 - Node.js 22.19 or later (required by the `undici` HTTP client). cURL is not required.
+- Node.js uses its own bundled CA certificates, not the system store or `CURL_CA_BUNDLE`. Behind a TLS-inspecting proxy or with a private CA, set `NODE_EXTRA_CA_CERTS` to your CA bundle, otherwise uploads fail with `unable to get local issuer certificate`.
 
 ## Usage
 

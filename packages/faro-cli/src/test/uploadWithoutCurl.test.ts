@@ -249,12 +249,36 @@ describe('uploads without curl on PATH', () => {
     }
   });
 
-  it('ignores a schemeless https_proxy for hosts in NO_PROXY', async () => {
-    process.env.https_proxy = 'proxy.corp:3128';
+  it('ignores a schemeless http_proxy for hosts in NO_PROXY', async () => {
+    process.env.http_proxy = 'proxy.corp:3128';
     process.env.NO_PROXY = '127.0.0.1';
 
     expect(await uploadSourceMap(baseOptions(writeMap()))).toBe(true);
     expect(received).toHaveLength(1);
+  });
+
+  it('goes direct to an https endpoint when only HTTP_PROXY is set, like curl', async () => {
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    const proxy = await startProxy();
+    // Counts direct connections; the TLS handshake then fails, which is fine here.
+    let directConnections = 0;
+    const target = net.createServer((socket) => {
+      directConnections++;
+      socket.destroy();
+    });
+    await new Promise<void>((resolve) => target.listen(0, '127.0.0.1', resolve));
+    try {
+      process.env.HTTP_PROXY = proxy.url;
+      const { port } = target.address() as net.AddressInfo;
+
+      await uploadSourceMap({ ...baseOptions(writeMap()), endpoint: `https://127.0.0.1:${port}` });
+
+      expect(proxy.requests).toHaveLength(0);
+      expect(directConnections).toBeGreaterThan(0);
+    } finally {
+      proxy.server.close();
+      target.close();
+    }
   });
 
   it('does not follow redirects and reports them as a failure', async () => {
