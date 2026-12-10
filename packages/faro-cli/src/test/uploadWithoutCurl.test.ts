@@ -8,7 +8,10 @@ import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } 
 
 import { runAndroidSymbolsUpload } from '../androidSymbols';
 import { uploadCompressedSourceMaps, uploadSourceMap } from '../index';
+import { readAgpNativeZip } from '../nativeSymbolsByAbi';
 import { describeError } from '../upload';
+
+import { buildTestAgpZip } from './helpers/buildTestAgpZip';
 
 interface Received {
   url: string;
@@ -21,6 +24,7 @@ const PROXY_ENV = ['http_proxy', 'HTTP_PROXY', 'https_proxy', 'HTTPS_PROXY', 'no
 // Forward proxy (absolute-form requests and CONNECT tunnels) that records each proxied request.
 const startProxy = async () => {
   const requests: http.IncomingHttpHeaders[] = [];
+  const connects: string[] = [];
   const server = http.createServer((req, res) => {
     requests.push(req.headers);
     const { 'proxy-authorization': _auth, ...headers } = req.headers;
@@ -33,6 +37,7 @@ const startProxy = async () => {
   });
   server.on('connect', (req: http.IncomingMessage, socket: net.Socket, head: Buffer) => {
     requests.push(req.headers);
+    connects.push(req.url ?? '');
     const [host, port] = (req.url ?? '').split(':');
     const upstream = net.connect(Number(port), host, () => {
       socket.write('HTTP/1.1 200 Connection Established\r\n\r\n');
@@ -45,7 +50,38 @@ const startProxy = async () => {
   });
   await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
   const { port } = server.address() as net.AddressInfo;
-  return { server, requests, url: `http://127.0.0.1:${port}` };
+  return { server, requests, connects, url: `http://127.0.0.1:${port}` };
+};
+
+// A TLS-less listener that counts connections, used as an https:// target. The handshake then fails,
+// so these tests only check which route the connection took.
+const startRawTarget = async () => {
+  let connections = 0;
+  const server = net.createServer((socket) => {
+    connections++;
+    socket.destroy();
+  });
+  await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
+  const { port } = server.address() as net.AddressInfo;
+  return { server, host: `127.0.0.1:${port}`, url: `https://127.0.0.1:${port}`, connections: () => connections };
+};
+
+// Splits a multipart/form-data body into its parts.
+const parseMultipart = (body: Buffer, contentType: string) => {
+  const boundary = Buffer.from(`--${/boundary=(.+)$/.exec(contentType)![1]}`);
+  const parts: Array<{ headers: string; data: Buffer }> = [];
+  let start = body.indexOf(boundary) + boundary.length;
+  while (start > boundary.length - 1) {
+    const end = body.indexOf(boundary, start);
+    if (end < 0) {
+      break;
+    }
+    const part = body.subarray(start + 2, end - 2);
+    const split = part.indexOf('\r\n\r\n');
+    parts.push({ headers: part.subarray(0, split).toString(), data: part.subarray(split + 4) });
+    start = end + boundary.length;
+  }
+  return parts;
 };
 
 // An endpoint on a port that was just freed, so connecting to it is refused.
@@ -260,24 +296,84 @@ describe('uploads without curl on PATH', () => {
   it('goes direct to an https endpoint when only HTTP_PROXY is set, like curl', async () => {
     vi.spyOn(console, 'error').mockImplementation(() => {});
     const proxy = await startProxy();
-    // Counts direct connections; the TLS handshake then fails, which is fine here.
-    let directConnections = 0;
-    const target = net.createServer((socket) => {
-      directConnections++;
-      socket.destroy();
-    });
-    await new Promise<void>((resolve) => target.listen(0, '127.0.0.1', resolve));
+    const target = await startRawTarget();
     try {
       process.env.HTTP_PROXY = proxy.url;
-      const { port } = target.address() as net.AddressInfo;
 
-      await uploadSourceMap({ ...baseOptions(writeMap()), endpoint: `https://127.0.0.1:${port}` });
+      await uploadSourceMap({ ...baseOptions(writeMap()), endpoint: target.url });
 
       expect(proxy.requests).toHaveLength(0);
-      expect(directConnections).toBeGreaterThan(0);
+      expect(target.connections()).toBeGreaterThan(0);
     } finally {
       proxy.server.close();
-      target.close();
+      target.server.close();
+    }
+  });
+
+  it('tunnels an https endpoint through HTTPS_PROXY with CONNECT and proxy auth', async () => {
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    const proxy = await startProxy();
+    const target = await startRawTarget();
+    try {
+      process.env.HTTPS_PROXY = proxy.url;
+
+      await uploadSourceMap({ ...baseOptions(writeMap()), endpoint: target.url, proxyUser: 'user:pass' });
+
+      expect(proxy.connects).toEqual([target.host]);
+      expect(proxy.requests[0]['proxy-authorization']).toBe(
+        `Basic ${Buffer.from('user:pass').toString('base64')}`
+      );
+    } finally {
+      proxy.server.close();
+      target.server.close();
+    }
+  });
+
+  it('goes direct to an http endpoint when only HTTPS_PROXY is set', async () => {
+    const proxy = await startProxy();
+    try {
+      process.env.HTTPS_PROXY = proxy.url;
+
+      expect(await uploadSourceMap(baseOptions(writeMap()))).toBe(true);
+      expect(proxy.requests).toHaveLength(0);
+      expect(received).toHaveLength(1);
+    } finally {
+      proxy.server.close();
+    }
+  });
+
+  it('lets --proxy win over HTTP_PROXY and HTTPS_PROXY', async () => {
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    const proxy = await startProxy();
+    const envProxy = await startProxy();
+    const target = await startRawTarget();
+    try {
+      process.env.HTTP_PROXY = envProxy.url;
+      process.env.HTTPS_PROXY = envProxy.url;
+
+      expect(await uploadSourceMap({ ...baseOptions(writeMap()), proxy: proxy.url })).toBe(true);
+      await uploadSourceMap({ ...baseOptions(writeMap()), endpoint: target.url, proxy: proxy.url });
+
+      expect(proxy.requests).toHaveLength(2);
+      expect(proxy.connects).toEqual([target.host]);
+      expect(envProxy.requests).toHaveLength(0);
+    } finally {
+      proxy.server.close();
+      envProxy.server.close();
+      target.server.close();
+    }
+  });
+
+  it('falls back to the env proxy when --proxy is empty', async () => {
+    const proxy = await startProxy();
+    try {
+      process.env.HTTP_PROXY = proxy.url;
+
+      expect(await uploadSourceMap({ ...baseOptions(writeMap()), proxy: '' })).toBe(true);
+      expect(await uploadSourceMap({ ...baseOptions(writeMap()), proxy: '  ' })).toBe(true);
+      expect(proxy.requests).toHaveLength(2);
+    } finally {
+      proxy.server.close();
     }
   });
 
@@ -365,5 +461,44 @@ describe('uploads without curl on PATH', () => {
     expect(code).toBe(1);
     const output = stderr.mock.calls.map((c) => String(c[0])).join('');
     expect(output).toMatch(/Error uploading Android symbols: fetch failed: .*ECONNREFUSED/);
+  });
+
+  it('uploads native symbols as one application/zip POST per ABI with the abi field', async () => {
+    vi.spyOn(process.stdout, 'write').mockImplementation(() => true);
+    const nativeSymbols = path.join(tempDir, 'native-debug-symbols.zip');
+    const libs: Record<string, Buffer> = {
+      'arm64-v8a/liba.so': Buffer.alloc(64, 1),
+      'x86_64/libb.so': Buffer.alloc(64, 2),
+    };
+    fs.writeFileSync(nativeSymbols, buildTestAgpZip(Object.entries(libs)));
+
+    const code = await runAndroidSymbolsUpload({
+      endpoint,
+      appId: 'app',
+      stackId: '42',
+      apiKey: 'key',
+      applicationId: 'com.example',
+      versionCode: '1',
+      versionName: '1.0',
+      nativeSymbols,
+      verbose: false,
+      dryRun: false,
+    });
+
+    expect(code).toBe(0);
+    expect(received).toHaveLength(2);
+    const abis = ['arm64-v8a', 'x86_64'];
+    received.forEach((req, i) => {
+      expect(req.url).toBe('/app/app/symbols/android/com.example%401%401.0');
+      const parts = parseMultipart(req.body, String(req.headers['content-type']));
+      expect(parts).toHaveLength(2);
+      expect(parts[0].headers).toContain('name="abi"');
+      expect(parts[0].data.toString()).toBe(abis[i]);
+      expect(parts[1].headers).toMatch(/name="native-symbols"; filename="[^"]+\.zip"/);
+      expect(parts[1].headers).toContain('Content-Type: application/zip');
+      const entries = readAgpNativeZip(parts[1].data);
+      expect(entries.map((e) => e.name)).toEqual([Object.keys(libs)[i]]);
+      expect(entries[0].data.equals(Object.values(libs)[i])).toBe(true);
+    });
   });
 });
