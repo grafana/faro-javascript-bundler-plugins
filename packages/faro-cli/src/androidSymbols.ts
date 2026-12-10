@@ -183,8 +183,9 @@ export function buildAndroidSymbolsUploadRequests(
   // Equivalent curl args, used only for the display command
   const baseArgs: string[] = ['-sS', '-w', `\n%{http_code}`, '-X', 'POST'];
   
-  if (opts.proxy) {
-    baseArgs.push('--proxy', opts.proxy);
+  const proxy = opts.proxy?.trim();
+  if (proxy) {
+    baseArgs.push('--proxy', proxy);
   }
   
   if (opts.proxyUser) {
