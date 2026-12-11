@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.15.0](https://github.com/grafana/faro-javascript-bundler-plugins/compare/faro-cli-v0.14.1...faro-cli-v0.15.0) (2026-12-11)
+
+
+### ⚠ BREAKING CHANGES
+
+* **faro-cli:** upload with fetch instead of curl ([#704](https://github.com/grafana/faro-javascript-bundler-plugins/issues/704))
+
+### Bug Fixes
+
+* **faro-cli:** upload with fetch instead of curl ([#704](https://github.com/grafana/faro-javascript-bundler-plugins/issues/704)) ([fbedab9](https://github.com/grafana/faro-javascript-bundler-plugins/commit/fbedab95679888f354ee668aade5ce1133481d8b))
+
 ## [0.14.1](https://github.com/grafana/faro-javascript-bundler-plugins/compare/faro-cli-v0.14.0...faro-cli-v0.14.1) (2026-12-09)
 
 
