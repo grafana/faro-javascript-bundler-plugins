@@ -22,8 +22,8 @@
     "publint": "0.3.25"
   },
   "resolutions": {
-    "tar": "8.0.4",
-    "minimatch": "11.0.10",
+    "tar": "8.1.5",
+    "minimatch": "11.0.12",
     "glob@npm:^13.0.0": "^14.0.6",
     "glob@npm:^13.0.6": "^14.0.6"
   }
