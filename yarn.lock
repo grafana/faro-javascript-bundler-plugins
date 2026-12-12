@@ -518,10 +518,10 @@ __metadata:
     "@types/node": "npm:26.6.11"
     ansis: "npm:^4.0.0"
     tar: "npm:^8.0.2"
-    tsdown: "npm:0.23.7"
+    tsdown: "npm:0.23.9"
     typescript: "npm:6.0.3"
     undici: "npm:^8.5.0"
-    vite: "npm:8.4.0"
+    vite: "npm:8.4.2"
     vitest: "npm:5.1.2"
   languageName: unknown
   linkType: soft
@@ -537,10 +537,10 @@ __metadata:
     dotenv: "npm:^18.0.0"
     glob: "npm:^14.0.0"
     tar: "npm:^8.0.2"
-    tsdown: "npm:0.23.7"
+    tsdown: "npm:0.23.9"
     typescript: "npm:6.0.3"
     undici: "npm:^8.5.0"
-    vite: "npm:8.4.0"
+    vite: "npm:8.4.2"
     vitest: "npm:5.1.2"
   bin:
     faro-cli: dist/cjs/cli.cjs
@@ -555,9 +555,9 @@ __metadata:
     "@grafana/tsconfig": "npm:2.2.0"
     "@types/node": "npm:26.6.11"
     esbuild: "npm:^0.28.0"
-    tsdown: "npm:0.23.7"
+    tsdown: "npm:0.23.9"
     typescript: "npm:6.0.3"
-    vite: "npm:8.4.0"
+    vite: "npm:8.4.2"
     vitest: "npm:5.1.2"
   languageName: unknown
   linkType: soft
@@ -572,9 +572,9 @@ __metadata:
     "@types/node": "npm:26.6.11"
     metro: "npm:0.88.1"
     source-map: "npm:^0.8.0"
-    tsdown: "npm:0.23.7"
+    tsdown: "npm:0.23.9"
     typescript: "npm:6.0.3"
-    vite: "npm:8.4.0"
+    vite: "npm:8.4.2"
     vitest: "npm:5.1.2"
   peerDependencies:
     metro: ">=0.81.0"
@@ -591,10 +591,10 @@ __metadata:
     "@grafana/tsconfig": "npm:2.2.0"
     "@types/node": "npm:26.6.11"
     magic-string: "npm:^1.0.0"
-    rollup: "npm:4.69.1"
-    tsdown: "npm:0.23.7"
+    rollup: "npm:4.70.1"
+    tsdown: "npm:0.23.9"
     typescript: "npm:6.0.3"
-    vite: "npm:8.4.0"
+    vite: "npm:8.4.2"
     vitest: "npm:5.1.2"
   languageName: unknown
   linkType: soft
@@ -606,9 +606,9 @@ __metadata:
     "@grafana/faro-bundlers-shared": "npm:^0.13.3"
     "@grafana/tsconfig": "npm:2.2.0"
     "@types/node": "npm:26.6.11"
-    tsdown: "npm:0.23.7"
+    tsdown: "npm:0.23.9"
     typescript: "npm:6.0.3"
-    vite: "npm:8.4.0"
+    vite: "npm:8.4.2"
     vitest: "npm:5.1.2"
     webpack: "npm:^5.89.0"
   languageName: unknown
@@ -1414,10 +1414,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@oxc-project/types@npm:0.160.0, @oxc-project/types@npm:=0.160.0":
-  version: 0.160.0
-  resolution: "@oxc-project/types@npm:0.160.0"
-  checksum: 10/60139ff418ea5e4c10a5fa745d36bbf48b1a2b7540cd36f94bea8fb5388ded03fc0615cb639d50ca1eb58c5589f25a300b59ff5b2bb24385d947a118ffe24401
+"@oxc-project/types@npm:0.161.0, @oxc-project/types@npm:=0.161.0":
+  version: 0.161.0
+  resolution: "@oxc-project/types@npm:0.161.0"
+  checksum: 10/d43ae5912679f13ebdccc38c1737241a15b8c7d4d47744d6b918c5aabfb2f9da0a78760f83f5dbc658cd72a6b5eac0a7b491a44da1078a565529b69346d88991
   languageName: node
   linkType: hard
 
@@ -1439,116 +1439,116 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@rolldown/binding-android-arm-eabi@npm:1.3.4":
-  version: 1.3.4
-  resolution: "@rolldown/binding-android-arm-eabi@npm:1.3.4"
+"@rolldown/binding-android-arm-eabi@npm:1.4.0":
+  version: 1.4.0
+  resolution: "@rolldown/binding-android-arm-eabi@npm:1.4.0"
   conditions: os=android & cpu=arm
   languageName: node
   linkType: hard
 
-"@rolldown/binding-android-arm64@npm:1.3.4":
-  version: 1.3.4
-  resolution: "@rolldown/binding-android-arm64@npm:1.3.4"
+"@rolldown/binding-android-arm64@npm:1.4.0":
+  version: 1.4.0
+  resolution: "@rolldown/binding-android-arm64@npm:1.4.0"
   conditions: os=android & cpu=arm64
   languageName: node
   linkType: hard
 
-"@rolldown/binding-darwin-arm64@npm:1.3.4":
-  version: 1.3.4
-  resolution: "@rolldown/binding-darwin-arm64@npm:1.3.4"
+"@rolldown/binding-darwin-arm64@npm:1.4.0":
+  version: 1.4.0
+  resolution: "@rolldown/binding-darwin-arm64@npm:1.4.0"
   conditions: os=darwin & cpu=arm64
   languageName: node
   linkType: hard
 
-"@rolldown/binding-darwin-x64@npm:1.3.4":
-  version: 1.3.4
-  resolution: "@rolldown/binding-darwin-x64@npm:1.3.4"
+"@rolldown/binding-darwin-x64@npm:1.4.0":
+  version: 1.4.0
+  resolution: "@rolldown/binding-darwin-x64@npm:1.4.0"
   conditions: os=darwin & cpu=x64
   languageName: node
   linkType: hard
 
-"@rolldown/binding-freebsd-x64@npm:1.3.4":
-  version: 1.3.4
-  resolution: "@rolldown/binding-freebsd-x64@npm:1.3.4"
+"@rolldown/binding-freebsd-x64@npm:1.4.0":
+  version: 1.4.0
+  resolution: "@rolldown/binding-freebsd-x64@npm:1.4.0"
   conditions: os=freebsd & cpu=x64
   languageName: node
   linkType: hard
 
-"@rolldown/binding-linux-arm-gnueabihf@npm:1.3.4":
-  version: 1.3.4
-  resolution: "@rolldown/binding-linux-arm-gnueabihf@npm:1.3.4"
+"@rolldown/binding-linux-arm-gnueabihf@npm:1.4.0":
+  version: 1.4.0
+  resolution: "@rolldown/binding-linux-arm-gnueabihf@npm:1.4.0"
   conditions: os=linux & cpu=arm
   languageName: node
   linkType: hard
 
-"@rolldown/binding-linux-arm64-gnu@npm:1.3.4":
-  version: 1.3.4
-  resolution: "@rolldown/binding-linux-arm64-gnu@npm:1.3.4"
+"@rolldown/binding-linux-arm64-gnu@npm:1.4.0":
+  version: 1.4.0
+  resolution: "@rolldown/binding-linux-arm64-gnu@npm:1.4.0"
   conditions: os=linux & cpu=arm64 & libc=glibc
   languageName: node
   linkType: hard
 
-"@rolldown/binding-linux-arm64-musl@npm:1.3.4":
-  version: 1.3.4
-  resolution: "@rolldown/binding-linux-arm64-musl@npm:1.3.4"
+"@rolldown/binding-linux-arm64-musl@npm:1.4.0":
+  version: 1.4.0
+  resolution: "@rolldown/binding-linux-arm64-musl@npm:1.4.0"
   conditions: os=linux & cpu=arm64 & libc=musl
   languageName: node
   linkType: hard
 
-"@rolldown/binding-linux-ppc64-gnu@npm:1.3.4":
-  version: 1.3.4
-  resolution: "@rolldown/binding-linux-ppc64-gnu@npm:1.3.4"
+"@rolldown/binding-linux-ppc64-gnu@npm:1.4.0":
+  version: 1.4.0
+  resolution: "@rolldown/binding-linux-ppc64-gnu@npm:1.4.0"
   conditions: os=linux & cpu=ppc64 & libc=glibc
   languageName: node
   linkType: hard
 
-"@rolldown/binding-linux-s390x-gnu@npm:1.3.4":
-  version: 1.3.4
-  resolution: "@rolldown/binding-linux-s390x-gnu@npm:1.3.4"
+"@rolldown/binding-linux-s390x-gnu@npm:1.4.0":
+  version: 1.4.0
+  resolution: "@rolldown/binding-linux-s390x-gnu@npm:1.4.0"
   conditions: os=linux & cpu=s390x & libc=glibc
   languageName: node
   linkType: hard
 
-"@rolldown/binding-linux-x64-gnu@npm:1.3.4":
-  version: 1.3.4
-  resolution: "@rolldown/binding-linux-x64-gnu@npm:1.3.4"
+"@rolldown/binding-linux-x64-gnu@npm:1.4.0":
+  version: 1.4.0
+  resolution: "@rolldown/binding-linux-x64-gnu@npm:1.4.0"
   conditions: os=linux & cpu=x64 & libc=glibc
   languageName: node
   linkType: hard
 
-"@rolldown/binding-linux-x64-musl@npm:1.3.4":
-  version: 1.3.4
-  resolution: "@rolldown/binding-linux-x64-musl@npm:1.3.4"
+"@rolldown/binding-linux-x64-musl@npm:1.4.0":
+  version: 1.4.0
+  resolution: "@rolldown/binding-linux-x64-musl@npm:1.4.0"
   conditions: os=linux & cpu=x64 & libc=musl
   languageName: node
   linkType: hard
 
-"@rolldown/binding-openharmony-arm64@npm:1.3.4":
-  version: 1.3.4
-  resolution: "@rolldown/binding-openharmony-arm64@npm:1.3.4"
+"@rolldown/binding-openharmony-arm64@npm:1.4.0":
+  version: 1.4.0
+  resolution: "@rolldown/binding-openharmony-arm64@npm:1.4.0"
   conditions: os=openharmony & cpu=arm64
   languageName: node
   linkType: hard
 
-"@rolldown/binding-wasm32-wasi@npm:1.3.4":
-  version: 1.3.4
-  resolution: "@rolldown/binding-wasm32-wasi@npm:1.3.4"
+"@rolldown/binding-wasm32-wasi@npm:1.4.0":
+  version: 1.4.0
+  resolution: "@rolldown/binding-wasm32-wasi@npm:1.4.0"
   dependencies:
-    "@oxc-project/types": "npm:0.160.0"
+    "@oxc-project/types": "npm:0.161.0"
   conditions: cpu=wasm32
   languageName: node
   linkType: hard
 
-"@rolldown/binding-win32-arm64-msvc@npm:1.3.4":
-  version: 1.3.4
-  resolution: "@rolldown/binding-win32-arm64-msvc@npm:1.3.4"
+"@rolldown/binding-win32-arm64-msvc@npm:1.4.0":
+  version: 1.4.0
+  resolution: "@rolldown/binding-win32-arm64-msvc@npm:1.4.0"
   conditions: os=win32 & cpu=arm64
   languageName: node
   linkType: hard
 
-"@rolldown/binding-win32-x64-msvc@npm:1.3.4":
-  version: 1.3.4
-  resolution: "@rolldown/binding-win32-x64-msvc@npm:1.3.4"
+"@rolldown/binding-win32-x64-msvc@npm:1.4.0":
+  version: 1.4.0
+  resolution: "@rolldown/binding-win32-x64-msvc@npm:1.4.0"
   conditions: os=win32 & cpu=x64
   languageName: node
   linkType: hard
@@ -1560,184 +1560,184 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@rollup/rollup-android-arm-eabi@npm:4.69.1":
-  version: 4.69.1
-  resolution: "@rollup/rollup-android-arm-eabi@npm:4.69.1"
+"@rollup/rollup-android-arm-eabi@npm:4.70.1":
+  version: 4.70.1
+  resolution: "@rollup/rollup-android-arm-eabi@npm:4.70.1"
   conditions: os=android & cpu=arm
   languageName: node
   linkType: hard
 
-"@rollup/rollup-android-arm64@npm:4.69.1":
-  version: 4.69.1
-  resolution: "@rollup/rollup-android-arm64@npm:4.69.1"
+"@rollup/rollup-android-arm64@npm:4.70.1":
+  version: 4.70.1
+  resolution: "@rollup/rollup-android-arm64@npm:4.70.1"
   conditions: os=android & cpu=arm64
   languageName: node
   linkType: hard
 
-"@rollup/rollup-android-x64@npm:4.69.1":
-  version: 4.69.1
-  resolution: "@rollup/rollup-android-x64@npm:4.69.1"
+"@rollup/rollup-android-x64@npm:4.70.1":
+  version: 4.70.1
+  resolution: "@rollup/rollup-android-x64@npm:4.70.1"
   conditions: os=android & cpu=x64
   languageName: node
   linkType: hard
 
-"@rollup/rollup-darwin-arm64@npm:4.69.1":
-  version: 4.69.1
-  resolution: "@rollup/rollup-darwin-arm64@npm:4.69.1"
+"@rollup/rollup-darwin-arm64@npm:4.70.1":
+  version: 4.70.1
+  resolution: "@rollup/rollup-darwin-arm64@npm:4.70.1"
   conditions: os=darwin & cpu=arm64
   languageName: node
   linkType: hard
 
-"@rollup/rollup-darwin-x64@npm:4.69.1":
-  version: 4.69.1
-  resolution: "@rollup/rollup-darwin-x64@npm:4.69.1"
+"@rollup/rollup-darwin-x64@npm:4.70.1":
+  version: 4.70.1
+  resolution: "@rollup/rollup-darwin-x64@npm:4.70.1"
   conditions: os=darwin & cpu=x64
   languageName: node
   linkType: hard
 
-"@rollup/rollup-freebsd-arm64@npm:4.69.1":
-  version: 4.69.1
-  resolution: "@rollup/rollup-freebsd-arm64@npm:4.69.1"
+"@rollup/rollup-freebsd-arm64@npm:4.70.1":
+  version: 4.70.1
+  resolution: "@rollup/rollup-freebsd-arm64@npm:4.70.1"
   conditions: os=freebsd & cpu=arm64
   languageName: node
   linkType: hard
 
-"@rollup/rollup-freebsd-x64@npm:4.69.1":
-  version: 4.69.1
-  resolution: "@rollup/rollup-freebsd-x64@npm:4.69.1"
+"@rollup/rollup-freebsd-x64@npm:4.70.1":
+  version: 4.70.1
+  resolution: "@rollup/rollup-freebsd-x64@npm:4.70.1"
   conditions: os=freebsd & cpu=x64
   languageName: node
   linkType: hard
 
-"@rollup/rollup-linux-arm-gnueabihf@npm:4.69.1":
-  version: 4.69.1
-  resolution: "@rollup/rollup-linux-arm-gnueabihf@npm:4.69.1"
+"@rollup/rollup-linux-arm-gnueabihf@npm:4.70.1":
+  version: 4.70.1
+  resolution: "@rollup/rollup-linux-arm-gnueabihf@npm:4.70.1"
   conditions: os=linux & cpu=arm & libc=glibc
   languageName: node
   linkType: hard
 
-"@rollup/rollup-linux-arm-musleabihf@npm:4.69.1":
-  version: 4.69.1
-  resolution: "@rollup/rollup-linux-arm-musleabihf@npm:4.69.1"
+"@rollup/rollup-linux-arm-musleabihf@npm:4.70.1":
+  version: 4.70.1
+  resolution: "@rollup/rollup-linux-arm-musleabihf@npm:4.70.1"
   conditions: os=linux & cpu=arm & libc=musl
   languageName: node
   linkType: hard
 
-"@rollup/rollup-linux-arm64-gnu@npm:4.69.1":
-  version: 4.69.1
-  resolution: "@rollup/rollup-linux-arm64-gnu@npm:4.69.1"
+"@rollup/rollup-linux-arm64-gnu@npm:4.70.1":
+  version: 4.70.1
+  resolution: "@rollup/rollup-linux-arm64-gnu@npm:4.70.1"
   conditions: os=linux & cpu=arm64 & libc=glibc
   languageName: node
   linkType: hard
 
-"@rollup/rollup-linux-arm64-musl@npm:4.69.1":
-  version: 4.69.1
-  resolution: "@rollup/rollup-linux-arm64-musl@npm:4.69.1"
+"@rollup/rollup-linux-arm64-musl@npm:4.70.1":
+  version: 4.70.1
+  resolution: "@rollup/rollup-linux-arm64-musl@npm:4.70.1"
   conditions: os=linux & cpu=arm64 & libc=musl
   languageName: node
   linkType: hard
 
-"@rollup/rollup-linux-loong64-gnu@npm:4.69.1":
-  version: 4.69.1
-  resolution: "@rollup/rollup-linux-loong64-gnu@npm:4.69.1"
+"@rollup/rollup-linux-loong64-gnu@npm:4.70.1":
+  version: 4.70.1
+  resolution: "@rollup/rollup-linux-loong64-gnu@npm:4.70.1"
   conditions: os=linux & cpu=loong64 & libc=glibc
   languageName: node
   linkType: hard
 
-"@rollup/rollup-linux-loong64-musl@npm:4.69.1":
-  version: 4.69.1
-  resolution: "@rollup/rollup-linux-loong64-musl@npm:4.69.1"
+"@rollup/rollup-linux-loong64-musl@npm:4.70.1":
+  version: 4.70.1
+  resolution: "@rollup/rollup-linux-loong64-musl@npm:4.70.1"
   conditions: os=linux & cpu=loong64 & libc=musl
   languageName: node
   linkType: hard
 
-"@rollup/rollup-linux-ppc64-gnu@npm:4.69.1":
-  version: 4.69.1
-  resolution: "@rollup/rollup-linux-ppc64-gnu@npm:4.69.1"
+"@rollup/rollup-linux-ppc64-gnu@npm:4.70.1":
+  version: 4.70.1
+  resolution: "@rollup/rollup-linux-ppc64-gnu@npm:4.70.1"
   conditions: os=linux & cpu=ppc64 & libc=glibc
   languageName: node
   linkType: hard
 
-"@rollup/rollup-linux-ppc64-musl@npm:4.69.1":
-  version: 4.69.1
-  resolution: "@rollup/rollup-linux-ppc64-musl@npm:4.69.1"
+"@rollup/rollup-linux-ppc64-musl@npm:4.70.1":
+  version: 4.70.1
+  resolution: "@rollup/rollup-linux-ppc64-musl@npm:4.70.1"
   conditions: os=linux & cpu=ppc64 & libc=musl
   languageName: node
   linkType: hard
 
-"@rollup/rollup-linux-riscv64-gnu@npm:4.69.1":
-  version: 4.69.1
-  resolution: "@rollup/rollup-linux-riscv64-gnu@npm:4.69.1"
+"@rollup/rollup-linux-riscv64-gnu@npm:4.70.1":
+  version: 4.70.1
+  resolution: "@rollup/rollup-linux-riscv64-gnu@npm:4.70.1"
   conditions: os=linux & cpu=riscv64 & libc=glibc
   languageName: node
   linkType: hard
 
-"@rollup/rollup-linux-riscv64-musl@npm:4.69.1":
-  version: 4.69.1
-  resolution: "@rollup/rollup-linux-riscv64-musl@npm:4.69.1"
+"@rollup/rollup-linux-riscv64-musl@npm:4.70.1":
+  version: 4.70.1
+  resolution: "@rollup/rollup-linux-riscv64-musl@npm:4.70.1"
   conditions: os=linux & cpu=riscv64 & libc=musl
   languageName: node
   linkType: hard
 
-"@rollup/rollup-linux-s390x-gnu@npm:4.69.1":
-  version: 4.69.1
-  resolution: "@rollup/rollup-linux-s390x-gnu@npm:4.69.1"
+"@rollup/rollup-linux-s390x-gnu@npm:4.70.1":
+  version: 4.70.1
+  resolution: "@rollup/rollup-linux-s390x-gnu@npm:4.70.1"
   conditions: os=linux & cpu=s390x & libc=glibc
   languageName: node
   linkType: hard
 
-"@rollup/rollup-linux-x64-gnu@npm:4.69.1":
-  version: 4.69.1
-  resolution: "@rollup/rollup-linux-x64-gnu@npm:4.69.1"
+"@rollup/rollup-linux-x64-gnu@npm:4.70.1":
+  version: 4.70.1
+  resolution: "@rollup/rollup-linux-x64-gnu@npm:4.70.1"
   conditions: os=linux & cpu=x64 & libc=glibc
   languageName: node
   linkType: hard
 
-"@rollup/rollup-linux-x64-musl@npm:4.69.1":
-  version: 4.69.1
-  resolution: "@rollup/rollup-linux-x64-musl@npm:4.69.1"
+"@rollup/rollup-linux-x64-musl@npm:4.70.1":
+  version: 4.70.1
+  resolution: "@rollup/rollup-linux-x64-musl@npm:4.70.1"
   conditions: os=linux & cpu=x64 & libc=musl
   languageName: node
   linkType: hard
 
-"@rollup/rollup-openbsd-x64@npm:4.69.1":
-  version: 4.69.1
-  resolution: "@rollup/rollup-openbsd-x64@npm:4.69.1"
+"@rollup/rollup-openbsd-x64@npm:4.70.1":
+  version: 4.70.1
+  resolution: "@rollup/rollup-openbsd-x64@npm:4.70.1"
   conditions: os=openbsd & cpu=x64
   languageName: node
   linkType: hard
 
-"@rollup/rollup-openharmony-arm64@npm:4.69.1":
-  version: 4.69.1
-  resolution: "@rollup/rollup-openharmony-arm64@npm:4.69.1"
+"@rollup/rollup-openharmony-arm64@npm:4.70.1":
+  version: 4.70.1
+  resolution: "@rollup/rollup-openharmony-arm64@npm:4.70.1"
   conditions: os=openharmony & cpu=arm64
   languageName: node
   linkType: hard
 
-"@rollup/rollup-win32-arm64-msvc@npm:4.69.1":
-  version: 4.69.1
-  resolution: "@rollup/rollup-win32-arm64-msvc@npm:4.69.1"
+"@rollup/rollup-win32-arm64-msvc@npm:4.70.1":
+  version: 4.70.1
+  resolution: "@rollup/rollup-win32-arm64-msvc@npm:4.70.1"
   conditions: os=win32 & cpu=arm64
   languageName: node
   linkType: hard
 
-"@rollup/rollup-win32-ia32-msvc@npm:4.69.1":
-  version: 4.69.1
-  resolution: "@rollup/rollup-win32-ia32-msvc@npm:4.69.1"
+"@rollup/rollup-win32-ia32-msvc@npm:4.70.1":
+  version: 4.70.1
+  resolution: "@rollup/rollup-win32-ia32-msvc@npm:4.70.1"
   conditions: os=win32 & cpu=ia32
   languageName: node
   linkType: hard
 
-"@rollup/rollup-win32-x64-gnu@npm:4.69.1":
-  version: 4.69.1
-  resolution: "@rollup/rollup-win32-x64-gnu@npm:4.69.1"
+"@rollup/rollup-win32-x64-gnu@npm:4.70.1":
+  version: 4.70.1
+  resolution: "@rollup/rollup-win32-x64-gnu@npm:4.70.1"
   conditions: os=win32 & cpu=x64
   languageName: node
   linkType: hard
 
-"@rollup/rollup-win32-x64-msvc@npm:4.69.1":
-  version: 4.69.1
-  resolution: "@rollup/rollup-win32-x64-msvc@npm:4.69.1"
+"@rollup/rollup-win32-x64-msvc@npm:4.70.1":
+  version: 4.70.1
+  resolution: "@rollup/rollup-win32-x64-msvc@npm:4.70.1"
   conditions: os=win32 & cpu=x64
   languageName: node
   linkType: hard
@@ -1947,7 +1947,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@types/estree@npm:^1.0.0, @types/estree@npm:^1.0.10, @types/estree@npm:^1.0.8":
+"@types/estree@npm:^1.0.0, @types/estree@npm:^1.0.11, @types/estree@npm:^1.0.8":
   version: 1.0.11
   resolution: "@types/estree@npm:1.0.11"
   checksum: 10/eebcef06c91f3e4e1c263c0018ef017a9a75a5ea0d8c3b4f201a305f7632834f50838d4683cc4c1f52b05610387ae3989ee4d7c516db96471f3ebf6e4e7b6ae5
@@ -2233,44 +2233,44 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@yuku-toolchain/darwin-arm64@npm:0.28.1":
-  version: 0.28.1
-  resolution: "@yuku-toolchain/darwin-arm64@npm:0.28.1"
+"@yuku-toolchain/darwin-arm64@npm:0.30.1":
+  version: 0.30.1
+  resolution: "@yuku-toolchain/darwin-arm64@npm:0.30.1"
   conditions: os=darwin & cpu=arm64
   languageName: node
   linkType: hard
 
-"@yuku-toolchain/darwin-x64@npm:0.28.1":
-  version: 0.28.1
-  resolution: "@yuku-toolchain/darwin-x64@npm:0.28.1"
+"@yuku-toolchain/darwin-x64@npm:0.30.1":
+  version: 0.30.1
+  resolution: "@yuku-toolchain/darwin-x64@npm:0.30.1"
   conditions: os=darwin & cpu=x64
   languageName: node
   linkType: hard
 
-"@yuku-toolchain/linux-arm64@npm:0.28.1":
-  version: 0.28.1
-  resolution: "@yuku-toolchain/linux-arm64@npm:0.28.1"
+"@yuku-toolchain/linux-arm64@npm:0.30.1":
+  version: 0.30.1
+  resolution: "@yuku-toolchain/linux-arm64@npm:0.30.1"
   conditions: os=linux & cpu=arm64
   languageName: node
   linkType: hard
 
-"@yuku-toolchain/linux-x64@npm:0.28.1":
-  version: 0.28.1
-  resolution: "@yuku-toolchain/linux-x64@npm:0.28.1"
+"@yuku-toolchain/linux-x64@npm:0.30.1":
+  version: 0.30.1
+  resolution: "@yuku-toolchain/linux-x64@npm:0.30.1"
   conditions: os=linux & cpu=x64
   languageName: node
   linkType: hard
 
-"@yuku-toolchain/win32-arm64@npm:0.28.1":
-  version: 0.28.1
-  resolution: "@yuku-toolchain/win32-arm64@npm:0.28.1"
+"@yuku-toolchain/win32-arm64@npm:0.30.1":
+  version: 0.30.1
+  resolution: "@yuku-toolchain/win32-arm64@npm:0.30.1"
   conditions: os=win32 & cpu=arm64
   languageName: node
   linkType: hard
 
-"@yuku-toolchain/win32-x64@npm:0.28.1":
-  version: 0.28.1
-  resolution: "@yuku-toolchain/win32-x64@npm:0.28.1"
+"@yuku-toolchain/win32-x64@npm:0.30.1":
+  version: 0.30.1
+  resolution: "@yuku-toolchain/win32-x64@npm:0.30.1"
   conditions: os=win32 & cpu=x64
   languageName: node
   linkType: hard
@@ -2546,7 +2546,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"cac@npm:^7.1.0":
+"cac@npm:^7.1.1":
   version: 7.1.1
   resolution: "cac@npm:7.1.1"
   checksum: 10/638ad1b06e3fb7b4b9f7c66f24697f08fc87c54d9fc486834e22160860875b038fba76eb4bfd00638a87315822d7d3a391154c4312fdb78f526d35dcb392381e
@@ -3516,12 +3516,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"get-tsconfig@npm:5.0.0-beta.6":
-  version: 5.0.0-beta.6
-  resolution: "get-tsconfig@npm:5.0.0-beta.6"
+"get-tsconfig@npm:5.0.0-beta.7":
+  version: 5.0.0-beta.7
+  resolution: "get-tsconfig@npm:5.0.0-beta.7"
   dependencies:
     resolve-pkg-maps: "npm:^1.0.0"
-  checksum: 10/748cfc5d08e47126245b12fd14d5573464445f5da6ac3f408a5e13ae355756c66bed61dbbaa206c057d058719ffd164295e5012c63517cd3fc30787c489533ff
+  checksum: 10/e2448c50ec4ddb2797c4170c6d04e9dd968919481836f81a5e1b7a0d1dc21302c7157a625dac7b48637e01b9e514cb605d84f27c98d1400a78bd9bf6e5bf9a74
   languageName: node
   linkType: hard
 
@@ -3545,13 +3545,13 @@ __metadata:
   linkType: hard
 
 "glob@npm:^14.0.0, glob@npm:^14.0.3, glob@npm:^14.0.6":
-  version: 14.0.7
-  resolution: "glob@npm:14.0.7"
+  version: 14.0.9
+  resolution: "glob@npm:14.0.9"
   dependencies:
-    minimatch: "npm:^11.0.5"
+    minimatch: "npm:^11.0.8"
     minipass: "npm:^7.1.3"
     path-scurry: "npm:^3.0.0"
-  checksum: 10/2cd2405519c1968bd7a623304ca94f5b64983ac2516fdede2613f1faa0dc9ff0472a5000863c73e77cf301dc316f5cc6b7abc65c0d2405a0ea287f3033598300
+  checksum: 10/4901bf7141a9ffc80d67f0700e74ae2c590aefb0742ff32ef1bd141da09d715be341d9d7d604befe3d2e8cdd83aeb56860b6efc26d79dc9a800c5b8d07025614
   languageName: node
   linkType: hard
 
@@ -4596,13 +4596,13 @@ __metadata:
   languageName: node
   linkType: hard
 
-"minimatch@npm:11.0.10":
-  version: 11.0.10
-  resolution: "minimatch@npm:11.0.10"
+"minimatch@npm:11.0.12":
+  version: 11.0.12
+  resolution: "minimatch@npm:11.0.12"
   dependencies:
     "@isaacs/nonrecursive-glob-match": "npm:^1.1.0"
     brace-expansion: "npm:^5.0.12"
-  checksum: 10/1729832b0d6d1b0b66949f994d69d129d12c90f695bab5470a6cd9127f9ee5bd88ed85b7dc00774c66c5926491eeaa4000f11b28ecf754ecffbb24cab0c0c81b
+  checksum: 10/e91cdc9fd73db09df01fac0265684b51afac62b45b99ffc4939f608b28ef6b2c4372d85e4ca3bf9198cd88c168edf385755746056842deeeec05befc5362867c
   languageName: node
   linkType: hard
 
@@ -5364,7 +5364,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"postcss@npm:^8.5.33":
+"postcss@npm:^8.5.34":
   version: 8.5.34
   resolution: "postcss@npm:8.5.34"
   dependencies:
@@ -5567,21 +5567,21 @@ __metadata:
   languageName: node
   linkType: hard
 
-"rolldown-plugin-dts@npm:^0.30.0":
-  version: 0.30.2
-  resolution: "rolldown-plugin-dts@npm:0.30.2"
+"rolldown-plugin-dts@npm:^0.30.5":
+  version: 0.30.5
+  resolution: "rolldown-plugin-dts@npm:0.30.5"
   dependencies:
     dts-resolver: "npm:^3.0.0"
-    get-tsconfig: "npm:5.0.0-beta.6"
+    get-tsconfig: "npm:5.0.0-beta.7"
     obug: "npm:^3.0.0"
-    yuku: "npm:^0.28.0"
+    yuku: "npm:^0.30.1"
   peerDependencies:
     "@volar/typescript": ~2.4.0
-    "@vue/language-core": ~3.2.0 || ~3.3.0
+    "@vue/language-core": ^3.2.0
     rolldown: ^1.2.0
     tsrs: "*"
     typescript: ^5.0.0 || ^6.0.0 || ~7.0.0 || ~7.1.0-0
-    vue-tsc: ~3.2.0 || ~3.3.0
+    vue-tsc: ^3.2.0
   peerDependenciesMeta:
     "@volar/typescript":
       optional: true
@@ -5593,31 +5593,31 @@ __metadata:
       optional: true
     vue-tsc:
       optional: true
-  checksum: 10/3f52639129d47c8987bb2995646b3a5076b7339437523aecac0a7db9e83d45c6de3fb8d3d4f69ec083ec0fe2e0175a293be1facbd62edda8b9ce3aa01464f3d3
+  checksum: 10/2a90ff3fbb4160320175696bfed8559b923506f0f789ba62d681c14cf157d26ac98d9b1e0c6af54b32243298108863c89a69a35261638955a036e96c71ac9ee9
   languageName: node
   linkType: hard
 
-"rolldown@npm:~1.3.0, rolldown@npm:~1.3.2":
-  version: 1.3.4
-  resolution: "rolldown@npm:1.3.4"
+"rolldown@npm:~1.4.0":
+  version: 1.4.0
+  resolution: "rolldown@npm:1.4.0"
   dependencies:
-    "@oxc-project/types": "npm:=0.160.0"
-    "@rolldown/binding-android-arm-eabi": "npm:1.3.4"
-    "@rolldown/binding-android-arm64": "npm:1.3.4"
-    "@rolldown/binding-darwin-arm64": "npm:1.3.4"
-    "@rolldown/binding-darwin-x64": "npm:1.3.4"
-    "@rolldown/binding-freebsd-x64": "npm:1.3.4"
-    "@rolldown/binding-linux-arm-gnueabihf": "npm:1.3.4"
-    "@rolldown/binding-linux-arm64-gnu": "npm:1.3.4"
-    "@rolldown/binding-linux-arm64-musl": "npm:1.3.4"
-    "@rolldown/binding-linux-ppc64-gnu": "npm:1.3.4"
-    "@rolldown/binding-linux-s390x-gnu": "npm:1.3.4"
-    "@rolldown/binding-linux-x64-gnu": "npm:1.3.4"
-    "@rolldown/binding-linux-x64-musl": "npm:1.3.4"
-    "@rolldown/binding-openharmony-arm64": "npm:1.3.4"
-    "@rolldown/binding-wasm32-wasi": "npm:1.3.4"
-    "@rolldown/binding-win32-arm64-msvc": "npm:1.3.4"
-    "@rolldown/binding-win32-x64-msvc": "npm:1.3.4"
+    "@oxc-project/types": "npm:=0.161.0"
+    "@rolldown/binding-android-arm-eabi": "npm:1.4.0"
+    "@rolldown/binding-android-arm64": "npm:1.4.0"
+    "@rolldown/binding-darwin-arm64": "npm:1.4.0"
+    "@rolldown/binding-darwin-x64": "npm:1.4.0"
+    "@rolldown/binding-freebsd-x64": "npm:1.4.0"
+    "@rolldown/binding-linux-arm-gnueabihf": "npm:1.4.0"
+    "@rolldown/binding-linux-arm64-gnu": "npm:1.4.0"
+    "@rolldown/binding-linux-arm64-musl": "npm:1.4.0"
+    "@rolldown/binding-linux-ppc64-gnu": "npm:1.4.0"
+    "@rolldown/binding-linux-s390x-gnu": "npm:1.4.0"
+    "@rolldown/binding-linux-x64-gnu": "npm:1.4.0"
+    "@rolldown/binding-linux-x64-musl": "npm:1.4.0"
+    "@rolldown/binding-openharmony-arm64": "npm:1.4.0"
+    "@rolldown/binding-wasm32-wasi": "npm:1.4.0"
+    "@rolldown/binding-win32-arm64-msvc": "npm:1.4.0"
+    "@rolldown/binding-win32-x64-msvc": "npm:1.4.0"
     "@rolldown/pluginutils": "npm:^1.0.0"
   dependenciesMeta:
     "@rolldown/binding-android-arm-eabi":
@@ -5654,41 +5654,41 @@ __metadata:
       optional: true
   bin:
     rolldown: ./bin/cli.mjs
-  checksum: 10/34dd025ede37ead205a38f28434a1d6619b24c7b9b687857e1e21fd1938e86b8c69ac80d083e6ac5b840e6fb6aef076457cf52e4965729a9fb3338fbc1dd33f4
+  checksum: 10/dd69d0ad01b1ec21ae61bb091ef3d017fb77b1aa4055cc93e091b197fa6147fcd9a93bb3346ff3dbf82f87cb8a6b3b13c144aa07d9578d9f019f969fcb2010d0
   languageName: node
   linkType: hard
 
-"rollup@npm:4.69.1":
-  version: 4.69.1
-  resolution: "rollup@npm:4.69.1"
+"rollup@npm:4.70.1":
+  version: 4.70.1
+  resolution: "rollup@npm:4.70.1"
   dependencies:
-    "@rollup/rollup-android-arm-eabi": "npm:4.69.1"
-    "@rollup/rollup-android-arm64": "npm:4.69.1"
-    "@rollup/rollup-android-x64": "npm:4.69.1"
-    "@rollup/rollup-darwin-arm64": "npm:4.69.1"
-    "@rollup/rollup-darwin-x64": "npm:4.69.1"
-    "@rollup/rollup-freebsd-arm64": "npm:4.69.1"
-    "@rollup/rollup-freebsd-x64": "npm:4.69.1"
-    "@rollup/rollup-linux-arm-gnueabihf": "npm:4.69.1"
-    "@rollup/rollup-linux-arm-musleabihf": "npm:4.69.1"
-    "@rollup/rollup-linux-arm64-gnu": "npm:4.69.1"
-    "@rollup/rollup-linux-arm64-musl": "npm:4.69.1"
-    "@rollup/rollup-linux-loong64-gnu": "npm:4.69.1"
-    "@rollup/rollup-linux-loong64-musl": "npm:4.69.1"
-    "@rollup/rollup-linux-ppc64-gnu": "npm:4.69.1"
-    "@rollup/rollup-linux-ppc64-musl": "npm:4.69.1"
-    "@rollup/rollup-linux-riscv64-gnu": "npm:4.69.1"
-    "@rollup/rollup-linux-riscv64-musl": "npm:4.69.1"
-    "@rollup/rollup-linux-s390x-gnu": "npm:4.69.1"
-    "@rollup/rollup-linux-x64-gnu": "npm:4.69.1"
-    "@rollup/rollup-linux-x64-musl": "npm:4.69.1"
-    "@rollup/rollup-openbsd-x64": "npm:4.69.1"
-    "@rollup/rollup-openharmony-arm64": "npm:4.69.1"
-    "@rollup/rollup-win32-arm64-msvc": "npm:4.69.1"
-    "@rollup/rollup-win32-ia32-msvc": "npm:4.69.1"
-    "@rollup/rollup-win32-x64-gnu": "npm:4.69.1"
-    "@rollup/rollup-win32-x64-msvc": "npm:4.69.1"
-    "@types/estree": "npm:^1.0.10"
+    "@rollup/rollup-android-arm-eabi": "npm:4.70.1"
+    "@rollup/rollup-android-arm64": "npm:4.70.1"
+    "@rollup/rollup-android-x64": "npm:4.70.1"
+    "@rollup/rollup-darwin-arm64": "npm:4.70.1"
+    "@rollup/rollup-darwin-x64": "npm:4.70.1"
+    "@rollup/rollup-freebsd-arm64": "npm:4.70.1"
+    "@rollup/rollup-freebsd-x64": "npm:4.70.1"
+    "@rollup/rollup-linux-arm-gnueabihf": "npm:4.70.1"
+    "@rollup/rollup-linux-arm-musleabihf": "npm:4.70.1"
+    "@rollup/rollup-linux-arm64-gnu": "npm:4.70.1"
+    "@rollup/rollup-linux-arm64-musl": "npm:4.70.1"
+    "@rollup/rollup-linux-loong64-gnu": "npm:4.70.1"
+    "@rollup/rollup-linux-loong64-musl": "npm:4.70.1"
+    "@rollup/rollup-linux-ppc64-gnu": "npm:4.70.1"
+    "@rollup/rollup-linux-ppc64-musl": "npm:4.70.1"
+    "@rollup/rollup-linux-riscv64-gnu": "npm:4.70.1"
+    "@rollup/rollup-linux-riscv64-musl": "npm:4.70.1"
+    "@rollup/rollup-linux-s390x-gnu": "npm:4.70.1"
+    "@rollup/rollup-linux-x64-gnu": "npm:4.70.1"
+    "@rollup/rollup-linux-x64-musl": "npm:4.70.1"
+    "@rollup/rollup-openbsd-x64": "npm:4.70.1"
+    "@rollup/rollup-openharmony-arm64": "npm:4.70.1"
+    "@rollup/rollup-win32-arm64-msvc": "npm:4.70.1"
+    "@rollup/rollup-win32-ia32-msvc": "npm:4.70.1"
+    "@rollup/rollup-win32-x64-gnu": "npm:4.70.1"
+    "@rollup/rollup-win32-x64-msvc": "npm:4.70.1"
+    "@types/estree": "npm:^1.0.11"
     fsevents: "npm:~2.3.2"
   dependenciesMeta:
     "@rollup/rollup-android-arm-eabi":
@@ -5747,7 +5747,7 @@ __metadata:
       optional: true
   bin:
     rollup: dist/bin/rollup
-  checksum: 10/531e0e0f577f57d9472bf60db4183ab0c11bded05886ec31432e1f5ab3e2e5e0035d84dd0ba1b9a0ccdf17c9fccac9e860cc6fe7558d224646aed383536d8ca7
+  checksum: 10/271fd9e45acf2998dc54826262d60aaaed4ec27b5029230ab4f0151ad607d1a1c513cd8e0d9b3abc9cba3468922ec4549b73e8094729b8f6f105385348de3fb8
   languageName: node
   linkType: hard
 
@@ -6098,10 +6098,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"tar@npm:8.0.4":
-  version: 8.0.4
-  resolution: "tar@npm:8.0.4"
-  checksum: 10/3e523b78ec658ae83259d11be6bc72e2c8749eddfc755fccfae3aaff5a51cab7f4fd8c617f4ed385cf20a65e0c95e70906d7c7ada707bbd16fe7516c855e1056
+"tar@npm:8.1.5":
+  version: 8.1.5
+  resolution: "tar@npm:8.1.5"
+  checksum: 10/a9a8b9ab1ae10c5abc41e0add3227ace63bdf85ea935108b37c4a461917a66d2448e25c4e76f7cb943b6777d1640c705b3d3c34142f9c83b6e4e9222dd023e1a
   languageName: node
   linkType: hard
 
@@ -6133,10 +6133,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"tinyexec@npm:^1.3.0, tinyexec@npm:^1.3.1":
-  version: 1.3.1
-  resolution: "tinyexec@npm:1.3.1"
-  checksum: 10/9c7a8ce2633f76c776d9ff663531c7b34d605f41909c2f97a27397e8c12bcaf721dae7680b6683232ffe7a6d465090be9926d5ffd00b5d7be9336a43b45289b1
+"tinyexec@npm:^1.3.0, tinyexec@npm:^1.3.1, tinyexec@npm:^1.5.1":
+  version: 1.5.1
+  resolution: "tinyexec@npm:1.5.1"
+  checksum: 10/8a671938a09864f27ba67a8485f6bb36688af6e8f9f8235b3b5ba6749ff2bbb3c36b15d2ba9861d6eb84e1f77e517adbe4c8864ecff0e72ef07bd566f0385f15
   languageName: node
   linkType: hard
 
@@ -6150,7 +6150,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"tinyps@npm:^0.5.1":
+"tinyps@npm:^0.5.2":
   version: 0.5.2
   resolution: "tinyps@npm:0.5.2"
   checksum: 10/3fbe582e730eef922de507f294a51fc5b56170b514b6a362a7404ff6cadc063b3e916b5636ae695e02490a0c0e5b8f6f2566bfc8aee11716de4f832c1968f4c8
@@ -6182,28 +6182,28 @@ __metadata:
   languageName: node
   linkType: hard
 
-"tsdown@npm:0.23.7":
-  version: 0.23.7
-  resolution: "tsdown@npm:0.23.7"
+"tsdown@npm:0.23.9":
+  version: 0.23.9
+  resolution: "tsdown@npm:0.23.9"
   dependencies:
-    cac: "npm:^7.1.0"
+    cac: "npm:^7.1.1"
     defu: "npm:^6.1.7"
     empathic: "npm:^2.1.0"
     hookable: "npm:^6.1.2"
     import-without-cache: "npm:^0.4.1"
     obug: "npm:^3.0.0"
     picomatch: "npm:^4.0.7"
-    rolldown: "npm:~1.3.0"
-    rolldown-plugin-dts: "npm:^0.30.0"
-    tinyexec: "npm:^1.3.1"
+    rolldown: "npm:~1.4.0"
+    rolldown-plugin-dts: "npm:^0.30.5"
+    tinyexec: "npm:^1.5.1"
     tinyglobby: "npm:^0.2.17"
-    tinyps: "npm:^0.5.1"
+    tinyps: "npm:^0.5.2"
     unconfig-core: "npm:^7.5.0"
     verkit: "npm:^0.5.0"
   peerDependencies:
     "@arethetypeswrong/core": ^0.18.1
-    "@tsdown/css": 0.23.7
-    "@tsdown/exe": 0.23.7
+    "@tsdown/css": 0.23.9
+    "@tsdown/exe": 0.23.9
     "@vitejs/devtools": "*"
     publint: ^0.3.8
     tsx: "*"
@@ -6231,7 +6231,7 @@ __metadata:
       optional: true
   bin:
     tsdown: ./dist/run.mjs
-  checksum: 10/0dc9c1cb8e49f55c2a473dac5c9cd946202fcbbd88075b27ea888fe17039ec2aa1ba2874925f35df001931d00768541607794c49a6931a274a12ade6efd0ac2a
+  checksum: 10/9f3b367ffab74cc3820052c89a8fa438fea1e0c9053a227af5bf8bbde2e74e027663f31f83a457b80911813d1d308b05cfba122b308c75e7c73348b5e6478a41
   languageName: node
   linkType: hard
 
@@ -6327,9 +6327,9 @@ __metadata:
   linkType: hard
 
 "undici@npm:^8.4.1, undici@npm:^8.5.0":
-  version: 8.14.0
-  resolution: "undici@npm:8.14.0"
-  checksum: 10/f4b3f60470d43b80e6cf2006672dec42e1eecbacbc697a6092a0e3273cbbbaa15335f59eebdf77f417cb56f8e6bb8f9e4100fc8eff50b3e0531662f13abe32ff
+  version: 8.14.1
+  resolution: "undici@npm:8.14.1"
+  checksum: 10/1a45107ebb486f4ed6061952b16416c5c5a2f18f117a866af7e00fc1e4b6c2a18f20f1f19785c45bd6160ffa2ac63b52495eceb64f64528e1cb70982e704f513
   languageName: node
   linkType: hard
 
@@ -6410,20 +6410,20 @@ __metadata:
   languageName: node
   linkType: hard
 
-"vite@npm:8.4.0":
-  version: 8.4.0
-  resolution: "vite@npm:8.4.0"
+"vite@npm:8.4.2":
+  version: 8.4.2
+  resolution: "vite@npm:8.4.2"
   dependencies:
     fsevents: "npm:~2.3.3"
     lightningcss: "npm:^1.33.0"
     napi-windows-process-start-time: "npm:^0.1.0"
     picomatch: "npm:^4.0.7"
-    postcss: "npm:^8.5.33"
-    rolldown: "npm:~1.3.2"
+    postcss: "npm:^8.5.34"
+    rolldown: "npm:~1.4.0"
     tinyglobby: "npm:^0.2.17"
   peerDependencies:
     "@types/node": ^20.19.0 || >=22.12.0
-    "@vitejs/devtools": ^0.7.1 || ^0.8.0
+    "@vitejs/devtools": ^0.7.1 || ^0.8.0 || ^0.9.0
     esbuild: ^0.27.0 || ^0.28.0
     jiti: ">=1.21.0"
     less: ^4.0.0
@@ -6466,7 +6466,7 @@ __metadata:
       optional: true
   bin:
     vite: bin/vite.js
-  checksum: 10/514db40767dd36afb750a9f6c365f293de14a0e5942fc47303e69d67c8b9c04db708cdf07d401459aa0b8fac9bdbc6c051cd602033e354ecc8df1e680d8267d3
+  checksum: 10/89215daa4890f84b1050ad655b563e80c1aab0f04754531fe6ef251bfc9fec90b4693a1279882db120168118977d336ded2728fbd1f1aa6e62d98c0e5cccd9a9
   languageName: node
   linkType: hard
 
@@ -6794,18 +6794,18 @@ __metadata:
   languageName: node
   linkType: hard
 
-"yuku@npm:^0.28.0":
-  version: 0.28.1
-  resolution: "yuku@npm:0.28.1"
+"yuku@npm:^0.30.1":
+  version: 0.30.1
+  resolution: "yuku@npm:0.30.1"
   dependencies:
-    "@yuku-toolchain/darwin-arm64": "npm:0.28.1"
-    "@yuku-toolchain/darwin-x64": "npm:0.28.1"
-    "@yuku-toolchain/linux-arm64": "npm:0.28.1"
-    "@yuku-toolchain/linux-x64": "npm:0.28.1"
-    "@yuku-toolchain/win32-arm64": "npm:0.28.1"
-    "@yuku-toolchain/win32-x64": "npm:0.28.1"
+    "@yuku-toolchain/darwin-arm64": "npm:0.30.1"
+    "@yuku-toolchain/darwin-x64": "npm:0.30.1"
+    "@yuku-toolchain/linux-arm64": "npm:0.30.1"
+    "@yuku-toolchain/linux-x64": "npm:0.30.1"
+    "@yuku-toolchain/win32-arm64": "npm:0.30.1"
+    "@yuku-toolchain/win32-x64": "npm:0.30.1"
   peerDependencies:
-    "@yuku-toolchain/wasm": 0.28.1
+    "@yuku-toolchain/wasm": 0.30.1
   dependenciesMeta:
     "@yuku-toolchain/darwin-arm64":
       optional: true
@@ -6822,6 +6822,6 @@ __metadata:
   peerDependenciesMeta:
     "@yuku-toolchain/wasm":
       optional: true
-  checksum: 10/ea82ae8b64ffbb221f45b5978b91f84c9a728c6e5dfac0566aa69580835d9571af4bc67eb17bd9bf21ad6b116901f69ae23074625bf8887a5791df6db98b2423
+  checksum: 10/8b813b24c161b44fc298aa32e06a1fe1d4e8690ab89202eca02b788874a8ce9ca244a19b793a860f24801e68a6d7a9f579f5843bc4e79a973ac8da1ba6bce109
   languageName: node
   linkType: hard
