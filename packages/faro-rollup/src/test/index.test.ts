@@ -11,10 +11,10 @@ vi.doMock('child_process', () => ({
 
 // Mock undici fetch and ProxyAgent
 const mockFetch = vi.fn() as Mock<(url: string, options?: RequestInit) => Promise<Response>>;
-const mockProxyAgent = vi.fn().mockImplementation((proxyUrl: unknown) => ({
-  proxyUrl,
-  options: { proxy: proxyUrl },
-}));
+// `new ProxyAgent()` needs a constructor, so this cannot be an arrow function
+const mockProxyAgent = vi.fn(function (proxyUrl: unknown) {
+  return { proxyUrl };
+});
 mockFetch.mockImplementation(async (_url: string, _options?: RequestInit) => {
   return {
     ok: true,
@@ -31,6 +31,14 @@ vi.doMock('undici', () => ({
 
 const { default: faroUploader } = await import('../index');
 const { ProxyAgent } = await import('undici');
+
+const expectUploadThroughProxy = (proxyUrl: string) =>
+  vi.waitFor(() =>
+    expect(mockFetch).toHaveBeenCalledWith(
+      expect.any(String),
+      expect.objectContaining({ dispatcher: { proxyUrl } })
+    )
+  );
 
 const TEST_OUTPUT_DIR = path.resolve(process.cwd(), '.test-output');
 
@@ -167,17 +175,7 @@ describe('Faro Rollup Plugin', () => {
       sourcemap: true,
     });
 
-    // Wait for async uploads to complete (writeBundle is async)
-    await new Promise(resolve => setTimeout(resolve, 500));
-
-    // Verify ProxyAgent was used via the fetch dispatcher
-    if (mockFetch.mock.calls.length > 0) {
-      const fetchOptions = mockFetch.mock.calls[0][1];
-      expect(fetchOptions?.dispatcher).toBeDefined();
-    } else {
-      // If no uploads occurred, at least verify authenticated proxy URL is accepted
-      expect(mockProxyUrl).toBeDefined();
-    }
+    await expectUploadThroughProxy(mockProxyUrl);
   });
 
   test('no proxy agent is used when proxy option is not provided', async () => {
@@ -193,19 +191,10 @@ describe('Faro Rollup Plugin', () => {
       sourcemap: true,
     });
 
-    // Wait for async uploads to complete (writeBundle is async)
-    await new Promise(resolve => setTimeout(resolve, 500));
-
+    await vi.waitFor(() => expect(mockFetch).toHaveBeenCalled());
     // Verify ProxyAgent was not called when proxy is not provided
     expect(ProxyAgent).not.toHaveBeenCalled();
-
-    // If uploads occurred, verify no dispatcher was passed to fetch
-    const fetchCalls = mockFetch.mock.calls;
-    if (fetchCalls.length > 0) {
-      const fetchOptions = fetchCalls[0][1];
-      // When no proxy, dispatcher should be undefined
-      expect(fetchOptions?.dispatcher).toBeUndefined();
-    }
+    expect(mockFetch.mock.calls[0][1]?.dispatcher).toBeUndefined();
   });
 
   test('proxy validation rejects invalid proxy URLs', async () => {
@@ -235,11 +224,11 @@ describe('Faro Rollup Plugin', () => {
         sourcemap: true,
       });
 
-      // Wait for async uploads to complete
-      await new Promise(resolve => setTimeout(resolve, 500));
-
-      // Verify that ProxyAgent was not called with invalid proxy
+      await vi.waitFor(() =>
+        expect(consoleErrorSpy).toHaveBeenCalledWith(expect.stringContaining('Invalid proxy URL'))
+      );
       expect(ProxyAgent).not.toHaveBeenCalled();
+      expect(mockFetch).not.toHaveBeenCalled();
     }
 
     consoleErrorSpy.mockRestore();
@@ -268,14 +257,7 @@ describe('Faro Rollup Plugin', () => {
         sourcemap: true,
       });
 
-      // Wait for async uploads to complete
-      await new Promise(resolve => setTimeout(resolve, 500));
-
-      // Verify that a dispatcher was used for valid proxy if uploads occurred
-      if (mockFetch.mock.calls.length > 0) {
-        const fetchOptions = mockFetch.mock.calls[0][1];
-        expect(fetchOptions?.dispatcher).toBeDefined();
-      }
+      await expectUploadThroughProxy(validProxy);
     }
   });
 
