@@ -10,6 +10,7 @@ import {
 import fs from "fs/promises";
 import os from "os";
 import path from "path";
+import vm from "vm";
 import type { RequestInit, Response } from "undici";
 import webpack from "webpack";
 import type { Configuration, Stats } from "webpack";
@@ -124,6 +125,15 @@ const runWebpack = async (
   );
 };
 
+// Run the bundle and return its globals. The printed form of the snippet depends on
+// the minifier: webpack 5.114 prints strings as template literals, older versions do not.
+const runBundle = async (outputDir: string) => {
+  const code = await fs.readFile(path.join(outputDir, "main.js"), "utf8");
+  const globals: Record<string, unknown> = { console: { log: () => {} } };
+  vm.runInNewContext(code, globals);
+  return globals;
+};
+
 describe("Faro Webpack Plugin", () => {
   afterEach(async () => {
     await Promise.all(tempDirectories.map(cleanupTempDir));
@@ -136,28 +146,17 @@ describe("Faro Webpack Plugin", () => {
   test("basic bundleId injection test", async () => {
     const { outputDir } = await runWebpack({ bundleId: "test" });
 
-    const content = await fs.readFile(path.join(outputDir, "main.js"), "utf8");
-    const bundleIdMatch = content.match(
-      /__faroBundleId_webpack-test-app"\]="([^"]+)"/
-    );
-
-    expect(bundleIdMatch?.[0]).toBe(`__faroBundleId_webpack-test-app"]="test"`);
+    const globals = await runBundle(outputDir);
+    expect(globals["__faroBundleId_webpack-test-app"]).toBe("test");
   });
 
   // Test that a bundleId is generated if not provided
   test("bundleId is generated if not provided", async () => {
     const { outputDir } = await runWebpack();
 
-    const content = await fs.readFile(path.join(outputDir, "main.js"), "utf8");
-
-    // Extract the generated bundleId with a regex
-    const bundleIdMatch = content.match(
-      /__faroBundleId_webpack-test-app"\]="([^"]+)"/
-    );
-
-    // Verify we got a match and the bundleId is a string
-    expect(typeof bundleIdMatch?.[0]).toBe("string");
-    expect(bundleIdMatch?.[0]?.length).toBeGreaterThan(0);
+    // The default bundleId is a millisecond timestamp plus a random suffix
+    const globals = await runBundle(outputDir);
+    expect(globals["__faroBundleId_webpack-test-app"]).toMatch(/^\d{13}[0-9a-f]{10}$/);
   });
 
   // Test skipUpload option
@@ -191,8 +190,8 @@ describe("Faro Webpack Plugin", () => {
   test("gitHash snippet is injected when gitHash option is provided", async () => {
     const { outputDir } = await runWebpack({ bundleId: "test", gitHash: "abc123def456abc123def456abc123def456abc1" });
 
-    const content = await fs.readFile(path.join(outputDir, "main.js"), "utf8");
-    expect(content).toContain(`["__faroGitHash_webpack-test-app"]="abc123def456abc123def456abc123def456abc1"`);
+    const globals = await runBundle(outputDir);
+    expect(globals["__faroGitHash_webpack-test-app"]).toBe("abc123def456abc123def456abc123def456abc1");
   });
 
   test("gitHash snippet is not injected when gitHash option is not provided", async () => {
