@@ -704,6 +704,15 @@ export const uploadSourceMaps = async (
 };
 
 /**
+ * True if the code assigns the global that a Faro snippet sets.
+ * Minifiers rewrite the snippet: `["name"]=` can become `['name']=`, `` [`name`]= `` or `.name=`.
+ */
+const assignsGlobal = (content: string, name: string): boolean => {
+  const key = JSON.stringify(name).slice(1, -1).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return new RegExp(`(?:\\[\\s*(["'\`])${key}\\1\\s*\\]|\\.${key})\\s*=(?!=)`).test(content);
+};
+
+/**
  * Injects bundle ID snippet into JavaScript files
  * @param bundleId Bundle ID to inject
  * @param appName Application name used in the bundle ID snippet
@@ -738,7 +747,7 @@ export const injectBundleId = async (
       let content = await fs.promises.readFile(file, 'utf8');
 
       // Check if bundle ID snippet is already present
-      if (content.includes(`[${JSON.stringify(`__faroBundleId_${appName}`)}]=`)) {
+      if (assignsGlobal(content, `__faroBundleId_${appName}`)) {
         verbose && consoleInfoOrange(`Skipping ${file} - bundle ID snippet already present`);
         results.push({
           file,
@@ -794,7 +803,7 @@ export const injectGitHash = async (
 
       const content = await fs.promises.readFile(file, 'utf8');
 
-      if (content.includes(`[${JSON.stringify(`__faroGitHash_${appName}`)}]=`)) {
+      if (assignsGlobal(content, `__faroGitHash_${appName}`)) {
         verbose && consoleInfoOrange(`Skipping ${file} - git hash snippet already present`);
         results.push({ file, modified: false });
         continue;

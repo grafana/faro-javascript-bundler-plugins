@@ -2,7 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import { tmpdir } from 'os';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { injectBundleId } from '../index';
+import { injectBundleId, injectGitHash } from '../index';
 import { faroBundleIdSnippet } from '@grafana/faro-bundlers-shared';
 
 describe('injectBundleId', () => {
@@ -88,6 +88,37 @@ describe('injectBundleId', () => {
     const results = await injectBundleId(bundleId, appName, [commentOnlyFile]);
 
     expect(results[0].modified).toBe(true);
+  });
+
+  // Forms that minifiers print for the snippet. webpack 5.114 and later use template literals.
+  it.each([
+    ['double quotes', 'my-app', (name: string) => `g["${name}"]="existing"`],
+    ['single quotes', 'my-app', (name: string) => `g['${name}']='existing'`],
+    ['template literals', 'my-app', (name: string) => `g[\`${name}\`]=\`existing\``],
+    ['dot notation', 'testapp', (name: string) => `g.${name}="existing"`],
+    ['spaces', 'my-app', (name: string) => `g["${name}"] = "existing"`],
+  ])('skips files where a minifier printed the snippet with %s', async (_form, appName, print) => {
+    const file = testFiles[0];
+    const content = `${print(`__faroBundleId_${appName}`)};${print(`__faroGitHash_${appName}`)};`;
+    fs.writeFileSync(file, content);
+
+    const [bundleId] = await injectBundleId('new-bundle-id', appName, [file]);
+    const [gitHash] = await injectGitHash('a'.repeat(40), appName, [file]);
+
+    expect(bundleId.modified).toBe(false);
+    expect(gitHash.modified).toBe(false);
+    expect(fs.readFileSync(file, 'utf8')).toBe(content);
+  });
+
+  it.each([
+    ['a comparison', 'g["__faroBundleId_testapp"]==="x";g.__faroBundleId_testapp==="x"'],
+    ['another app', 'g["__faroBundleId_testapp2"]="x";g.__faroBundleId_testapp2="x"'],
+  ])('does not skip files that only contain %s', async (_case, content) => {
+    fs.writeFileSync(testFiles[0], content);
+
+    const [result] = await injectBundleId('new-bundle-id', 'testapp', [testFiles[0]]);
+
+    expect(result.modified).toBe(true);
   });
 
   it('respects dry run mode', async () => {
